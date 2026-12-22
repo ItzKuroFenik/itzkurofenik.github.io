@@ -1,0 +1,71 @@
+@font-face {
+    font-family: 'Motague';
+    src: url('/fonts/Motague\ DEMO\ VERSION.ttf') format('truetype'); /* Update filename/path to match your file */
+    font-weight: normal;
+    font-style: normal;
+}
+@font-face {
+    font-family: 'Cinzel';
+    src: url('/fonts/Cinzel-Regular.otf') format('truetype'); /* Update filename/path to match your file */
+    font-weight: normal;
+    font-style: normal;
+}
+@font-face {
+    font-family: 'CinzelDecorative';
+    src: url('/fonts/CinzelDecorative-Regular.otf') format('truetype'); /* Update filename/path to match your file */
+    font-weight: normal;
+    font-style: normal;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    background-color: red; /* Replace with your image path */
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+}
+#name {
+    text-align: center;
+    font-size: 3rem;
+    font-family: 'Cinzel';
+}
+hr{
+    border: none;
+    border-top: 3px solid #000000;
+    width: 500px;
+    max-width: 80%;
+    margin: 16px auto;
+}
+
+.btn {
+    display: block;
+    width: fit-content;
+    margin: 24px auto;
+    padding: 12px 28px;
+    border-radius: 999px;
+    background-color: transparent;
+    border: 2px solid #000000;
+    color: #000000;
+    text-decoration: none;
+    text-align: center;
+    font-size: 24px;
+    transition: transform 0.18s ease, background-color 0.18s ease, color 0.18s ease, border-color 0.18s ease;
+    font-family: 'CinzelDecorative';
+    font-weight: bold;
+
+}
+.btn:hover {
+    background-color: transparent;
+    border-color: #ffffff;
+    color: #ffffff;
+    transform: scale(1.08);
+}
+
+.btn:active {
+    background-color: transparent;
+    border-color: #ffffff;
+    color: #000000;
+    transform: scale(1.02);
+}

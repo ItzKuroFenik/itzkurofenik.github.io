@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Plasma Series</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/plasma/plasma.css">
+</head>
+<body>
+    <header>
+        <nav class="scifi-nav" aria-label="Primary Navigation">
+            <a href="#home" class="brand-logo">
+                <span class="plasma-core" aria-hidden="true"></span>
+                <span>Plasma Series</span>
+            </a>
+
+            <ul class="nav-links">
+                <li><a href="#portal" class="active">Portal</a></li>
+
+                <li class="nav-dropdown">
+                    <button type="button" class="dropdown-trigger" aria-expanded="false" aria-controls="planets-menu">
+                        Planets <span class="caret" aria-hidden="true">▾</span>
+                    </button>
+                    <ul id="planets-menu" class="dropdown-menu">
+                        <li><a href="#zal-1">Zal-1</a></li>
+                        <li><a href="#eternium">Eternium</a></li>
+                    </ul>
+                </li>
+
+                <li class="nav-dropdown">
+                    <button type="button" class="dropdown-trigger" aria-expanded="false" aria-controls="episodes-menu">
+                        Episodes <span class="caret" aria-hidden="true">▾</span>
+                    </button>
+                    <ul id="episodes-menu" class="dropdown-menu">
+                        <li class="nav-submenu">
+                            <a href="/plasma/episodes/arc-1/arc-1.html" class="submenu-trigger" aria-haspopup="true" aria-expanded="false">
+                                Arc 1 <span class="caret-right" aria-hidden="true">▸</span>
+                            </a>
+                            <ul class="submenu">
+                                <li><a href="/plasma/episodes/arc-1/arc-1.html">Arc 1 Overview</a></li>
+                                <li><a href="/plasma/episodes/arc-1/ep-1.html">Episode 1</a></li>
+                                <li><a href="/plasma/episodes/arc-1/ep-2.html">Episode 2</a></li>
+                                <li><a href="/plasma/episodes/arc-1/ep-3.html">Episode 3</a></li>
+                                <li><a href="/plasma/episodes/arc-1/ep-4.html">Episode 4</a></li>
+                                <li><a href="/plasma/episodes/arc-1/ep-5.html">Episode 5</a></li>
+                            </ul>
+                        </li>
+
+                        <li class="nav-submenu">
+                            <a href="/plasma/episodes/arc-2/arc-2.html" class="submenu-trigger" aria-haspopup="true" aria-expanded="false">
+                                Arc 2 <span class="caret-right" aria-hidden="true">▸</span>
+                            </a>
+                            <ul class="submenu">
+                                <li><a href="/plasma/episodes/arc-2/arc-2.html">Arc 2 Overview</a></li>
+                                <li><a href="/plasma/episodes/arc-2/ep-1.html">Episode 1</a></li>
+                                <li><a href="/plasma/episodes/arc-2/ep-2.html">Episode 2</a></li>
+                                <li><a href="/plasma/episodes/arc-2/ep-3.html">Episode 3</a></li>
+                                <li><a href="/plasma/episodes/arc-2/ep-4.html">Episode 4</a></li>
+                                <li><a href="/plasma/episodes/arc-2/ep-5.html">Episode 5</a></li>
+                            </ul>
+                        </li>
+
+                        <li class="nav-submenu">
+                            <a href="/plasma/episodes/arc-3/arc-3.html" class="submenu-trigger" aria-haspopup="true" aria-expanded="false">
+                                Arc 3 <span class="caret-right" aria-hidden="true">▸</span>
+                            </a>
+                            <ul class="submenu">
+                                <li><a href="/plasma/episodes/arc-3/arc-3.html">Arc 3 Overview</a></li>
+                                <li><a href="/plasma/episodes/arc-3/ep-1.html">Episode 1</a></li>
+                                <li><a href="/plasma/episodes/arc-3/ep-2.html">Episode 2</a></li>
+                                <li><a href="/plasma/episodes/arc-3/ep-3.html">Episode 3</a></li>
+                                <li><a href="/plasma/episodes/arc-3/ep-4.html">Episode 4</a></li>
+                                <li><a href="/plasma/episodes/arc-3/ep-5.html">Episode 5</a></li>
+                            </ul>
+                        </li>
+                    </ul>
+                </li>
+
+                <li class="nav-dropdown">
+                    <button type="button" class="dropdown-trigger" aria-expanded="false" aria-controls="protectors-menu">
+                        Protectors <span class="caret" aria-hidden="true">▾</span>
+                    </button>
+                    <ul id="protectors-menu" class="dropdown-menu">
+                        <li><a href="/plasma/protectors/team-plasma/plasma.html">Plasma</a></li>
+                        <li><a href="/plasma/protectors/team-aleium/aleium.html">Aleium</a></li>
+                    </ul>
+                </li>
+
+                <li class="nav-dropdown">
+                    <button type="button" class="dropdown-trigger" aria-expanded="false" aria-controls="assailants-menu">
+                        Assailants <span class="caret" aria-hidden="true">▾</span>
+                    </button>
+                    <ul id="assailants-menu" class="dropdown-menu">
+                        <li><a href="/plasma/assailants/team-chaos/chaos.html">Chaos</a></li>
+                        <li><a href="/plasma/assailants/team-void/void.html">Void</a></li>
+                    </ul>
+                </li>
+            </ul>
+        </nav>
+    </header>
+
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+    const submenus = document.querySelectorAll('.nav-submenu');
+
+    function closeAllSubmenus(except = null) {
+        submenus.forEach((sub) => {
+            if (sub === except) return;
+            sub.classList.remove('is-open');
+            const trigger = sub.querySelector('.submenu-trigger');
+            if (trigger) trigger.setAttribute('aria-expanded', 'false');
+        });
+    }
+
+    submenus.forEach((sub) => {
+        const trigger = sub.querySelector('.submenu-trigger');
+        if (!trigger) return;
+
+        trigger.addEventListener('click', (e) => {
+            if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+            e.preventDefault();
+            e.stopPropagation();
+
+            const willOpen = !sub.classList.contains('is-open');
+            closeAllSubmenus(sub);
+            sub.classList.toggle('is-open', willOpen);
+            trigger.setAttribute('aria-expanded', String(willOpen));
+        });
+    });
+
+    document.addEventListener('click', (e) => {
+        if (e.target.closest('.nav-submenu')) return;
+        closeAllSubmenus();
+    });
+});
+</script>
+</body>
+</html>

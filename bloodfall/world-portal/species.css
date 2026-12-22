@@ -1,0 +1,210 @@
+
+@import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700;900&display=swap');
+/* Basic Reset & Dark Theme Base */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Cinzel';
+}
+
+body {
+    background-color: #0d0d0d; /* Dark background to make transparent hovers pop */
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    color: #e0e0e0;
+}
+
+/* Navbar Container */
+.navbar {
+    background-color: rgba(15, 15, 15, 0.9);
+    border-bottom: 1px solid #330000;
+    padding: 0 2rem;
+}
+
+/* Horizontal Menu Layout */
+.nav-links {
+    list-style: none;
+    display: flex;
+    justify-content: center; /* Change to flex-start or space-between if preferred */
+    align-items: center;
+}
+
+.nav-links > li {
+    position: relative; /* Required for positioning the dropdown menu */
+}
+
+/* Main Navigation Links */
+.nav-links a {
+    display: block;
+    padding: 1.2rem 1.5rem;
+    color: #e0e0e0;
+    text-decoration: none;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    font-size: 0.95rem;
+    background-color: transparent; /* Transparent by default */
+    transition: all 0.3s ease;
+}
+
+/* Transparent Hover State for Main Links */
+.nav-links > li > a:hover {
+    background-color: transparent; /* Keeps background completely transparent */
+    color: #ff2a2a; /* Crimson text highlight */
+    text-shadow: 0 0 8px rgba(255, 42, 42, 0.6); /* Subtle red glow */
+}
+
+/* Dropdown Menu Styling */
+.dropdown-menu {
+    list-style: none;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    min-width: 180px;
+    background-color: rgba(10, 10, 10, 0.85); /* Semi-transparent dark backdrop */
+    backdrop-filter: blur(5px); /* Frosted glass effect */
+    border: 1px solid #4a0000;
+    border-top: none;
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(-10px);
+    transition: all 0.3s ease;
+    z-index: 100;
+}
+
+/* Show Dropdown on Hover */
+.dropdown:hover .dropdown-menu {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+}
+
+/* Dropdown Links */
+.dropdown-menu li a {
+    padding: 0.9rem 1.5rem;
+    font-size: 0.85rem;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+    background-color: transparent;
+}
+
+.dropdown-menu li:last-child a {
+    border-bottom: none;
+}
+
+/* Transparent Hover State for Dropdown Items */
+.dropdown-menu li a:hover {
+    background-color: transparent; /* Strictly transparent background on hover */
+    color: #ff2a2a;
+    padding-left: 1.8rem; /* Slight slide-right indicator */
+    text-shadow: 0 0 8px rgba(255, 42, 42, 0.6);
+}
+
+/* Parent container for the nested dropdown */
+.dropdown-sub {
+    position: relative;
+}
+
+/* Nested Submenu (Species) */
+.submenu {
+    list-style: none;
+    position: absolute;
+    top: 0;
+    left: 100%; /* Positions the menu directly to the right of Species */
+    min-width: 180px;
+    background-color: rgba(10, 10, 10, 0.85);
+    backdrop-filter: blur(5px);
+    border: 1px solid #4a0000;
+    opacity: 0;
+    visibility: hidden;
+    transform: translateX(-10px);
+    transition: all 0.3s ease;
+    z-index: 101;
+}
+
+/* Reveal Submenu on Hover */
+.dropdown-sub:hover .submenu {
+    opacity: 1;
+    visibility: visible;
+    transform: translateX(0);
+}
+
+/* Transparent Hover State for Submenu Items */
+.submenu li a {
+    background-color: transparent;
+}
+
+.submenu li a:hover {
+    background-color: transparent;
+    color: #ff2a2a;
+    padding-left: 1.8rem;
+    text-shadow: 0 0 8px rgba(255, 42, 42, 0.6);
+}
+
+/* Episodes Dropdown Menu */
+.episode-dropdown {
+    list-style: none;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    min-width: 180px;
+    background-color: rgba(10, 10, 10, 0.85);
+    backdrop-filter: blur(5px);
+    border: 1px solid #4a0000;
+    border-top: none;
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(-10px);
+    transition: all 0.3s ease;
+    z-index: 100;
+}
+
+/* Reveal Episodes Dropdown on Hover */
+.dropdown:hover .episode-dropdown {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+}
+
+/* Episodes Dropdown Links */
+.episode-dropdown li a {
+    padding: 0.9rem 1.5rem;
+    font-size: 0.85rem;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+    background-color: transparent;
+}
+
+.episode-dropdown li:last-child a {
+    border-bottom: none;
+}
+
+/* Transparent Hover State for Episode Items */
+.episode-dropdown li a:hover {
+    background-color: transparent;
+    color: #ff2a2a;
+    padding-left: 1.8rem;
+    text-shadow: 0 0 8px rgba(255, 42, 42, 0.6);
+}
+
+/* Keep top-level Episodes link visible */
+.nav-links > li.dropdown > a {
+    display: block;
+    visibility: visible;
+    opacity: 1;
+    color: #e0e0e0;
+}
+
+/* Hidden until hovering over the Episodes .dropdown item */
+.dropdown .episode-dropdown {
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transform: translateY(-10px);
+    transition: all 0.3s ease;
+}
+
+/* Visible on hover */
+.dropdown:hover .episode-dropdown {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+    transform: translateY(0);
+}

@@ -1,0 +1,331 @@
+:root {
+    --bg-dark: #050706;
+    --nav-bg: rgba(7, 13, 10, 0.93);
+    --chaos-green: #00ff66;
+    --chaos-emerald: #0a7d3b;
+    --text-main: #ffffff;
+    --text-muted: #9eb8a8;
+    --border-glow: rgba(0, 255, 102, 0.36);
+}
+
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    background-color: var(--bg-dark);
+    color: var(--text-main);
+    font-family: 'Orbitron', sans-serif;
+    min-height: 100vh;
+}
+
+.scifi-nav {
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0.9rem 2rem;
+    background: var(--nav-bg);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--border-glow);
+    box-shadow: 0 4px 24px rgba(0, 255, 102, 0.14);
+}
+
+/* Subtle chaos pulse line along the bottom edge */
+.scifi-nav::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: -1px;
+    width: 100%;
+    height: 2px;
+    background: linear-gradient(
+        90deg,
+        transparent,
+        var(--chaos-green),
+        var(--text-main),
+        var(--chaos-emerald),
+        var(--chaos-green),
+        transparent
+    );
+    opacity: 0.85;
+    pointer-events: none;
+}
+
+.brand-logo {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.65rem;
+    text-decoration: none;
+    font-weight: 900;
+    font-size: 1.2rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--text-main);
+    text-shadow: 0 0 12px rgba(0, 255, 102, 0.55);
+}
+
+.plasma-core {
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    background: var(--chaos-green);
+    box-shadow: 0 0 10px var(--chaos-green), 0 0 22px var(--chaos-emerald);
+}
+
+.nav-links {
+    list-style: none;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.nav-links > li > a,
+.dropdown-trigger {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    padding: 0.55rem 1rem;
+    background: transparent;
+    border: none;
+    font-family: inherit;
+    text-decoration: none;
+    color: var(--text-muted);
+    font-size: 0.82rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    cursor: pointer;
+    clip-path: polygon(10px 0, 100% 0, calc(100% - 10px) 100%, 0 100%);
+    transition: color 0.2s ease, background 0.2s ease, text-shadow 0.2s ease;
+}
+
+.nav-links > li > a:hover,
+.nav-links > li > a.active,
+.dropdown-trigger:hover,
+.nav-dropdown:focus-within .dropdown-trigger,
+.nav-dropdown.is-open > .dropdown-trigger {
+    color: var(--chaos-green);
+    background: rgba(0, 255, 102, 0.12);
+    text-shadow: 0 0 10px rgba(0, 255, 102, 0.7);
+}
+
+.nav-dropdown {
+    position: relative;
+}
+
+.caret {
+    font-size: 0.7rem;
+    transition: transform 0.2s ease;
+}
+
+.nav-dropdown:hover .caret,
+.nav-dropdown:focus-within .caret,
+.nav-dropdown.is-open .caret {
+    transform: rotate(180deg);
+}
+
+.dropdown-menu {
+    position: absolute;
+    top: calc(100% + 0.5rem);
+    right: 0;
+    min-width: 175px;
+    list-style: none;
+    padding: 0.4rem;
+    background: rgba(6, 11, 8, 0.97);
+    border: 1px solid var(--border-glow);
+    box-shadow: 0 10px 28px rgba(0, 0, 0, 0.75), 0 0 18px rgba(0, 255, 102, 0.22);
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transform: translateY(-6px);
+    transition: opacity 0.2s ease, transform 0.2s ease, visibility 0.2s ease;
+    z-index: 1100;
+    overflow: visible;
+}
+
+.nav-dropdown:hover > .dropdown-menu,
+.nav-dropdown:focus-within > .dropdown-menu,
+.nav-dropdown.is-open > .dropdown-menu {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+    transform: translateY(0);
+}
+
+.dropdown-menu li + li {
+    margin-top: 0.2rem;
+}
+
+.dropdown-menu a {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0.55rem 0.85rem;
+    text-decoration: none;
+    color: var(--text-muted);
+    font-size: 0.78rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    transition: color 0.2s ease, background 0.2s ease, padding-left 0.2s ease;
+}
+
+.dropdown-menu a:hover,
+.dropdown-menu a:focus-visible,
+.dropdown-menu a.active {
+    color: var(--chaos-green);
+    background: rgba(0, 255, 102, 0.14);
+    padding-left: 1.1rem;
+}
+
+/* Nested Arc 1 - Arc 3 episode submenus */
+.nav-submenu {
+    position: relative;
+}
+
+.caret-right {
+    font-size: 0.72rem;
+    margin-left: 0.5rem;
+    transition: transform 0.2s ease, color 0.2s ease;
+}
+
+.submenu {
+    position: absolute;
+    top: -0.4rem;
+    right: calc(100% - 2px);
+    min-width: 175px;
+    list-style: none;
+    padding: 0.4rem;
+    background: rgba(6, 11, 8, 0.98);
+    border: 1px solid var(--border-glow);
+    box-shadow: 0 10px 28px rgba(0, 0, 0, 0.75), 0 0 18px rgba(0, 255, 102, 0.24);
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transform: translateX(6px);
+    transition: opacity 0.2s ease, transform 0.2s ease, visibility 0.2s ease;
+    z-index: 1200;
+}
+
+.nav-submenu.is-open > .submenu {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+    transform: translateX(0);
+}
+
+.nav-submenu.is-open > .submenu-trigger {
+    color: var(--chaos-green);
+    background: rgba(0, 255, 102, 0.14);
+}
+
+.nav-submenu.is-open .caret-right {
+    transform: translateX(2px);
+    color: var(--chaos-green);
+}
+
+@media (max-width: 768px) {
+    .scifi-nav {
+        flex-wrap: wrap;
+        gap: 0.75rem;
+        padding: 0.85rem 1rem;
+    }
+
+    .nav-links {
+        order: 3;
+        width: 100%;
+        justify-content: center;
+        flex-wrap: wrap;
+        gap: 0.25rem;
+    }
+
+    .nav-links > li > a,
+    .dropdown-trigger {
+        font-size: 0.72rem;
+        padding: 0.45rem 0.7rem;
+    }
+
+    .dropdown-menu {
+        right: auto;
+        left: 50%;
+        transform: translate(-50%, -6px);
+    }
+
+    .nav-dropdown:hover > .dropdown-menu,
+    .nav-dropdown:focus-within > .dropdown-menu,
+    .nav-dropdown.is-open > .dropdown-menu {
+        transform: translate(-50%, 0);
+    }
+
+    .submenu {
+        position: static;
+        display: none;
+        opacity: 1;
+        visibility: visible;
+        pointer-events: auto;
+        transform: none;
+        margin: 0.25rem 0 0.35rem 0.75rem;
+        box-shadow: inset 2px 0 0 var(--chaos-green);
+        background: rgba(11, 20, 15, 0.96);
+    }
+
+    .nav-submenu.is-open > .submenu {
+        display: block;
+        transform: none;
+    }
+}
+
+/* Team Chaos Hero */
+.team-hero {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 4.5rem 1.5rem 3rem;
+}
+
+.team-tag {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 0.78rem;
+    font-weight: 700;
+    letter-spacing: 0.24em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    margin-bottom: 0.85rem;
+}
+
+.team-chaos-title {
+    font-family: 'Orbitron', sans-serif;
+    font-size: clamp(2.5rem, 7vw, 4.75rem);
+    font-weight: 900;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--text-main);
+    text-shadow:
+        0 0 14px rgba(0, 255, 102, 0.72),
+        0 0 36px rgba(10, 125, 59, 0.55);
+}
+
+.title-divider {
+    margin-top: 1.35rem;
+    width: min(360px, 75vw);
+    height: 3px;
+    background: linear-gradient(
+        90deg,
+        transparent,
+        var(--chaos-green),
+        var(--text-main),
+        var(--chaos-green),
+        transparent
+    );
+    box-shadow: 0 0 14px rgba(0, 255, 102, 0.65);
+}
